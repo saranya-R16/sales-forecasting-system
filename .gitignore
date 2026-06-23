@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+*.pkl
+*.h5
+models/
+notebooks/models/
+*.pbix

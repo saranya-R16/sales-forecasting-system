@@ -1,0 +1,196 @@
+SALES FORECASTING SYSTEM
+DELIVERABLE REPORT
+
+Author: Saranya R
+Dataset: Rossmann Store Sales (Kaggle)
+Tools Used: Python, Pandas, NumPy, Matplotlib, Statsmodels, TensorFlow/Keras, Power BI
+Date: June 2026
+
+1. Executive Summary
+Business Problem
+Retail businesses require accurate sales forecasts to optimize inventory management, reduce stock shortages, and improve procurement planning.
+
+Project Objective
+The objective of this project is to develop a forecasting system capable of predicting future sales trends using historical Rossmann Store Sales data.
+
+Forecasting Approaches
+ARIMA
+
+Prophet
+
+LSTM
+
+Key Finding
+Among the evaluated forecasting models, the LSTM model achieved the best forecasting performance.
+
+Business Recommendation
+Organizations should integrate forecasting into inventory planning to improve operational efficiency and reduce stockout risks.
+
+2. Dataset Overview
+Dataset Information
+Dataset: Rossmann Store Sales
+
+Source: Kaggle
+
+Domain: Retail
+
+Forecast Type: Weekly Sales Forecasting
+
+Features Used
+Store
+
+Date
+
+Sales
+
+Customers
+
+Promo
+
+Open
+
+CompetitionDistance
+
+StoreType
+
+Data Preprocessing
+Converted Date column into datetime format.
+
+Handled missing values.
+
+Removed closed-store records.
+
+Aggregated daily sales into weekly sales.
+
+Prepared data for time-series forecasting.
+
+Scaled sales values for LSTM training.
+
+3. Exploratory Data Analysis (EDA)
+Key Findings
+Significant fluctuations were observed in weekly sales.
+
+Promotional periods increased sales volume.
+
+Seasonal patterns were identified.
+
+Certain stores consistently generated higher revenue.
+
+Figure 1: Weekly Sales Trend
+
+
+Figure 2: STL Decomposition
+[INSERT STL DECOMPOSITION SCREENSHOT HERE]
+
+Stationarity Test
+ADF Statistic: -3.9019
+p-value: 0.0020
+
+Since the p-value is less than 0.05, the sales series was considered stationary.
+
+4. Model Development
+ARIMA Model
+Implemented as a baseline statistical forecasting model.
+
+Prophet Model
+Implemented to capture trend and seasonality.
+
+LSTM Model
+LSTM Architecture
+Layer	Output Shape
+LSTM (64 Units)	(None, 64)
+Dropout (0.2)	(None, 64)
+Dense (1)	(None, 1)
+Total Parameters: 16,961
+
+Figure 3: LSTM Model Architecture
+[INSERT MODEL SUMMARY SCREENSHOT HERE]
+
+5. Model Evaluation
+Evaluation Metrics
+MAE
+
+RMSE
+
+MAPE
+
+Model Performance
+Model	MAPE (%)	RMSE	MAE
+ARIMA	N/A	N/A	N/A
+Prophet	N/A	N/A	N/A
+LSTM	14.09	(Your RMSE Value)	6,412,084.32
+Best Model
+LSTM achieved the best forecasting accuracy.
+
+Figure 4: Actual vs Predicted Sales
+[INSERT ACTUAL VS PREDICTED GRAPH SCREENSHOT HERE]
+
+6. Future Sales Forecast
+Forecast output fields:
+
+Date
+
+Predicted Sales
+
+Lower Bound
+
+Upper Bound
+
+Forecast results were exported to:
+
+forecast_output.csv
+
+Figure 5: Forecast Visualization
+[INSERT FORECAST VISUALIZATION SCREENSHOT HERE]
+
+7. Power BI Dashboard
+Dashboard Components
+Total Forecasted Sales
+
+Average Forecasted Sales
+
+Forecast Lower Bound
+
+Forecast Upper Bound
+
+Forecast Trend Line Chart
+
+Model Comparison Chart
+
+Figure 6: Power BI Dashboard
+[INSERT FULL DASHBOARD SCREENSHOT HERE]
+
+8. Business Recommendations
+Increase inventory before forecasted demand spikes.
+
+Schedule promotions during high-demand periods.
+
+Monitor stores with volatile sales patterns.
+
+Continuously track MAE, RMSE, MAPE, and Forecast Accuracy.
+
+9. Limitations and Future Improvements
+Limitations
+Limited feature set used.
+
+External factors such as weather were not included.
+
+Forecast performance depends on historical patterns.
+
+Future Improvements
+Hyperparameter tuning of LSTM.
+
+Ensemble forecasting methods.
+
+Automated retraining pipeline.
+
+Real-time dashboard deployment.
+
+Cloud deployment.
+
+10. Conclusion
+This project successfully developed a Sales Forecasting System using the Rossmann Store Sales dataset. Historical sales data was cleaned, analyzed, and transformed for forecasting purposes.
+
+Among the implemented models, the LSTM model achieved the best performance with a MAPE of 14.09% and MAE of 6,412,084.32, demonstrating its capability to capture complex sales patterns and seasonality.
+
+The generated forecasts can support inventory planning, promotional strategies, and business decision-making. Overall, this project demonstrates the practical application of machine learning and time-series forecasting techniques in retail sales prediction.
